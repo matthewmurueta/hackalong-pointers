@@ -4,19 +4,19 @@
 #include <iostream>
 #include <cstdint>
 
-void double_it(int x){
-    x - x * 2;
+void double_it(int& x){
     std::cout << "x is " << x << "\n";
 }
 
-void double_it_pointer (int*x) {
-    std::uintptr_t y = reinterpret_cast<std::uintpr>(x);
-
+void double_it_pointer (int* x) {
+    std::uintptr_t y = reinterpret_cast<std::uintptr_t>(x);
+    *x - *x * 2;
+    std::cout << "x is " << *x << "\n";
 }
 
 int main() {
-    int value - 5;
-    std::cout << "Value is " << value << "\n";
-    double_it(value);
-    std::cout << "value is " << value << "\n";
+    int value [] = {5, 7, 13, 19, 23};
+    std::cout << "value is " << value[1] << "\n";
+    double_it_pointer(value);
+    std::cout << "value is " << value[1] << "\n";
 }
